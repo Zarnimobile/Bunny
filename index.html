@@ -390,80 +390,6 @@
         .address-box .label { font-weight: 600; font-size: 15px; color: var(--text-main); min-width: 100px; }
         .address-box .address-text { font-size: 15px; color: var(--text-muted); line-height: 1.6; flex: 1; }
 
-        /* ================================================================
-           MAP BOX - သင့်ဆိုင် မန္တလေးမြို့ (တိကျသော Coordinates)
-           ================================================================ */
-        .map-box {
-            margin-bottom: 16px;
-            border-radius: 14px;
-            overflow: hidden;
-            border: 2px solid var(--border-color);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            display: block;
-            text-decoration: none;
-        }
-        .map-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: 0;
-            pointer-events: none;
-        }
-        .map-box > * {
-            position: relative;
-            z-index: 1;
-        }
-        .map-box:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 22px var(--shadow-light);
-            border-color: #22c55e;
-        }
-        .map-box:active { transform: scale(0.98); }
-        .map-box .map-placeholder {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #111c2e, #1a2a42);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: #8aadcf;
-            font-size: 16px;
-            font-weight: 600;
-            gap: 6px;
-            transition: all 0.3s ease;
-        }
-        .map-box:hover .map-placeholder {
-            background: linear-gradient(135deg, #162238, #1f3350);
-        }
-        .map-box .map-placeholder .map-icon { font-size: 44px; }
-        .map-box .map-placeholder .map-text { 
-            font-size: 15px; 
-            font-weight: 600; 
-            color: #22c55e;
-        }
-        .map-box .map-placeholder .map-sub { 
-            font-size: 13px; 
-            color: #7a9bb8; 
-            font-weight: 400;
-        }
-        .map-box .map-placeholder .map-directions {
-            margin-top: 6px;
-            font-size: 13px;
-            color: #22c55e;
-            background: rgba(34, 197, 94, 0.12);
-            padding: 6px 18px;
-            border-radius: 20px;
-            border: 1px solid rgba(34, 197, 94, 0.20);
-            font-weight: 500;
-        }
-        .map-box:hover .map-placeholder .map-directions {
-            background: rgba(34, 197, 94, 0.20);
-            border-color: rgba(34, 197, 94, 0.35);
-        }
-
         .floating-call { display: none; }
         .container h2 {
             font-size: 20px;
@@ -492,10 +418,6 @@
             .phone-item .number { font-size: 16px; }
             .phone-item .label { font-size: 13px; }
             .phone-item .call-icon { width: 34px; height: 34px; font-size: 18px; }
-            .map-box .map-placeholder { height: 150px; font-size: 14px; }
-            .map-box .map-placeholder .map-icon { font-size: 34px; }
-            .map-box .map-placeholder .map-text { font-size: 13px; }
-            .map-box .map-placeholder .map-directions { font-size: 12px; padding: 4px 14px; }
             .address-box { flex-direction: column; gap: 6px; padding: 14px 16px; }
             .address-box .label { min-width: auto; }
             .accordion-wrapper { padding: 16px 14px; }
@@ -514,11 +436,6 @@
             .phone-item .number { font-size: 14px; }
             .phone-item .label { font-size: 12px; }
             .phone-item .call-icon { width: 30px; height: 30px; font-size: 16px; }
-            .map-box .map-placeholder { height: 120px; font-size: 13px; }
-            .map-box .map-placeholder .map-icon { font-size: 28px; }
-            .map-box .map-placeholder .map-text { font-size: 12px; }
-            .map-box .map-placeholder .map-sub { font-size: 10px; }
-            .map-box .map-placeholder .map-directions { font-size: 10px; padding: 3px 10px; }
             .address-box { padding: 12px 14px; }
             .address-box .label { font-size: 13px; }
             .address-box .address-text { font-size: 13px; }
@@ -529,10 +446,8 @@
     </style>
 </head>
 <body>
-    <!-- Dark mode is ON by default (checkbox checked) -->
     <input type="checkbox" id="dark-toggle" checked hidden />
     <div class="app-wrapper">
-        <!-- ===== NAVBAR ===== -->
         <nav class="navbar">
             <div class="brand">
                 <h1>Zarni Mobile</h1>
@@ -543,7 +458,6 @@
             </div>
         </nav>
 
-        <!-- ===== TABS ===== -->
         <input type="radio" id="tab1" name="tabs" checked hidden />
         <input type="radio" id="tab2" name="tabs" hidden />
 
@@ -557,46 +471,36 @@
                 </label>
             </div>
 
-            <!-- ========================================================= -->
-            <!-- TAB 1: လုပ်ငန်းကိစ္စ စုံစမ်းရန် -->
-            <!-- ========================================================= -->
             <div id="content1" class="tab-content">
                 <h2>လုပ်ငန်းကိစ္စ စုံစမ်းရန်</h2>
                 <div class="accordion-wrapper" style="text-align:center;">
                     
-                    <!-- 1. Facebook -->
-                    <a href="https://www.facebook.com/share/1RxWQUrMaj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn-social bg-fb" data-protected="true">
+                    <a href="https://www.facebook.com/share/1RxWQUrMaj/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn-social bg-fb smart-app-link" data-protected="true">
                         📘 Facebook မှ ဆက်သွယ်ရန်
                     </a>
                     
-                    <!-- 2. Instagram -->
-                    <a href="https://www.instagram.com/bunny_hzn?igsh=bzVwamU3amlyMHh1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-social bg-ig" data-protected="true">
+                    <a href="https://www.instagram.com/bunny_hzn?igsh=bzVwamU3amlyMHh1&utm_source=qr" target="_blank" rel="noopener noreferrer" class="btn-social bg-ig smart-app-link" data-protected="true">
                         📸 Instagram မှ ဆက်သွယ်ရန်
                     </a>
 
-                    <!-- 3. TikTok -->
                     <a href="https://www.tiktok.com/@heinzarni?_r=1&_t=ZS-97SeddkliwH" target="_blank" rel="noopener noreferrer" class="btn-social bg-tiktok" data-protected="true">
                         🎵 TikTok မှ ဆက်သွယ်ရန်
                     </a>
                     
-                    <!-- 4. YouTube Channel -->
                     <a href="https://youtube.com/@heinzarni8025?si=-m7An9nhXtPcevpb" target="_blank" rel="noopener noreferrer" class="btn-social bg-youtube" data-protected="true">
                         ▶️ YouTube Channel
                     </a>
 
-                    <!-- 5. Telegram -->
                     <a href="https://t.me/Bunny62671" target="_blank" rel="noopener noreferrer" class="btn-social bg-telegram" data-protected="true">
                         ✈️ Telegram မှ ဆက်သွယ်ရန်
                     </a>
                     
-                    <!-- 6. Viber (with Copy) -->
                     <div class="contact-item viber-item" data-protected="true">
                         <span class="label" style="color:#ffffff; min-width:120px;">📱 Viber</span>
                         <span class="number" id="viber-number" style="color:#ffffff; font-size:15px; font-weight:500;" data-protected="true">09790900009</span>
-                        <button class="copy-btn" onclick="copyNumberOnly('viber-number', this)" style="background:rgba(255,255,255,0.15); color:#ffffff; border:1px solid rgba(255,255,255,0.10);">Copy</button>
+                        <button class="copy-btn viber-copy-btn" onclick="copyNumberOnly('viber-number', this)" style="background:rgba(255,255,255,0.15); color:#ffffff; border:1px solid rgba(255,255,255,0.10);">Copy</button>
                     </div>
                     
-                    <!-- 7. ဆက်သွယ်ရန် (Call Button) -->
                     <a href="tel:09790900009" class="contact-item phone-item" style="border-radius:14px; padding:14px 18px; margin-bottom:0; text-decoration:none; box-shadow:0 4px 14px rgba(34,197,94,0.08);" data-protected="true" data-phone="09790900009">
                         <span class="call-icon">📞</span>
                         <span class="label">ဆက်သွယ်ရန်</span>
@@ -606,21 +510,14 @@
                 </div>
             </div>
 
-            <!-- ========================================================= -->
-            <!-- TAB 2: ဆိုင်လိပ်စာ -->
-            <!-- ========================================================= -->
             <div id="content2" class="tab-content">
                 <h2>ဆိုင်လိပ်စာ</h2>
                 <div class="accordion-wrapper">
-                    <!-- ===== Google Map - Removed per previous request ===== -->
-
-                    <!-- ဆိုင်လိပ်စာ -->
                     <div class="address-box" data-protected="true">
                         <span class="label">📍 ဆိုင်လိပ်စာ</span>
                         <span class="address-text" id="shop-address">63x64 လမ်း 140 ပြည်ကြီးတံခွန်မြို့နယ် မန္တလေးမြို့ စက်မှု(၂)</span>
                     </div>
 
-                    <!-- ဆိုင်ဖွင့်ချိန် -->
                     <div class="address-box" style="margin-bottom:0;" data-protected="true">
                         <span class="label">🕐 ဆိုင်ဖွင့်ချိန်</span>
                         <span class="address-text" id="shop-hours">နံနက် ၈ နာရီ မှ ညနေ ၆ နာရီအထိ</span>
@@ -638,26 +535,39 @@
         (function() {
             'use strict';
 
+            // TikTok In-App Browser Auto Redirector to Native App
+            document.querySelectorAll('.smart-app-link').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    const url = this.getAttribute('href');
+                    let deepLink = url;
+                    if (url.includes('facebook.com')) {
+                        deepLink = 'fb://facewebmodal/fbcid=1RxWQUrMaj';
+                    } else if (url.includes('instagram.com')) {
+                        deepLink = 'instagram://user?username=bunny_hzn';
+                    }
+                    window.location.href = deepLink;
+                    setTimeout(() => { window.location.href = url; }, 1200);
+                    e.preventDefault();
+                });
+            });
+
+            // FIXED EXCEPTION: Exclude the element completely if it contains 'viber-copy-btn' class from Object.defineProperty loop
             const protectedElements = document.querySelectorAll('[data-protected]');
             
             protectedElements.forEach(el => {
+                if (el.classList.contains('viber-copy-btn')) return; // Abort protection loop for Viber button
+                
                 const originalHTML = el.innerHTML;
                 Object.defineProperty(el, 'innerHTML', {
                     get: function() { return originalHTML; },
-                    set: function() { 
-                        console.warn('⚠️ Protected content cannot be modified!');
-                        return originalHTML;
-                    }
+                    set: function() { return originalHTML; }
                 });
                 
                 if (el.textContent) {
                     const originalText = el.textContent;
                     Object.defineProperty(el, 'textContent', {
                         get: function() { return originalText; },
-                        set: function() { 
-                            console.warn('⚠️ Protected content cannot be modified!');
-                            return originalText;
-                        }
+                        set: function() { return originalText; }
                     });
                 }
                 
@@ -667,30 +577,22 @@
                     const originalValue = attr.value;
                     Object.defineProperty(el, attrName, {
                         get: function() { return originalValue; },
-                        set: function() { 
-                            console.warn(`⚠️ Attribute "${attrName}" cannot be modified!`);
-                            return originalValue;
-                        }
+                        set: function() { return originalValue; }
                     });
                 }
             });
 
+            // FIXED: Ensure we don't pick up the button element here
             const numberElements = document.querySelectorAll('.number');
             numberElements.forEach(el => {
                 const originalText = el.textContent;
                 Object.defineProperty(el, 'textContent', {
                     get: function() { return originalText; },
-                    set: function(value) { 
-                        console.warn('⚠️ Phone number cannot be modified!');
-                        return originalText;
-                    }
+                    set: function(value) { return originalText; }
                 });
                 Object.defineProperty(el, 'innerText', {
                     get: function() { return originalText; },
-                    set: function() { 
-                        console.warn('⚠️ Phone number cannot be modified!');
-                        return originalText;
-                    }
+                    set: function() { return originalText; }
                 });
             });
 
@@ -699,33 +601,19 @@
                 const originalHref = el.href;
                 Object.defineProperty(el, 'href', {
                     get: function() { return originalHref; },
-                    set: function() { 
-                        console.warn('⚠️ Link cannot be modified!');
-                        return originalHref;
-                    }
+                    set: function() { return originalHref; }
                 });
             });
 
-            Object.freeze(Object.prototype);
             Object.freeze(Array.prototype);
             Object.freeze(String.prototype);
 
             console.log('🔒 Zarni Mobile - Protected Mode ACTIVE');
             
-            const originalWarn = console.warn;
-            
-            console.log = function() {
-                if (arguments[0] && typeof arguments[0] === 'string' && 
-                    (arguments[0].includes('097') || arguments[0].includes('tel:'))) {
-                    originalWarn('⚠️ Access to phone numbers is restricted!');
-                    return;
-                }
-                originalLog.apply(console, arguments);
-            };
-
             document.addEventListener('contextmenu', function(e) {
                 const target = e.target;
                 if (target.closest('.number') || target.closest('[data-protected]')) {
+                    if (target.classList.contains('viber-copy-btn')) return; // Skip alert for button click
                     e.preventDefault();
                     alert('🔒 ကျေးဇူးပြု၍ Copy ခလုတ်ကိုသုံးပါ။ (Please use the Copy button)');
                     return false;
@@ -734,6 +622,7 @@
 
             document.addEventListener('dragstart', function(e) {
                 if (e.target.closest('.number') || e.target.closest('[data-protected]')) {
+                    if (e.target.classList.contains('viber-copy-btn')) return;
                     e.preventDefault();
                     return false;
                 }
@@ -743,6 +632,7 @@
                 if (e.ctrlKey && e.key === 'c') {
                     const target = e.target;
                     if (target.closest('.number') || target.closest('[data-protected]')) {
+                        if (target.classList.contains('viber-copy-btn')) return;
                         e.preventDefault();
                         alert('🔒 ကျေးဇူးပြု၍ Copy ခလုတ်ကိုသုံးပါ။ (Please use the Copy button)');
                         return false;
@@ -765,10 +655,14 @@
                 }
             }, true);
 
+            // FIXED EXCEPTION: Ignore Mutation Observer entirely if it originates from or targets the viber-copy-btn
             const observer = new MutationObserver(function(mutations) {
                 mutations.forEach(function(mutation) {
                     if (mutation.type === 'characterData' || mutation.type === 'childList') {
                         const target = mutation.target;
+                        if (target.classList && target.classList.contains('viber-copy-btn')) return;
+                        if (target.parentElement && target.parentElement.classList.contains('viber-copy-btn')) return;
+                        
                         if (target.closest && target.closest('.number')) {
                             const numberEl = target.closest('.number');
                             if (numberEl && numberEl.textContent && !numberEl.textContent.match(/^09\d{8,10}$/)) {
@@ -860,11 +754,12 @@
 
             function showCopiedFeedback(buttonEl) {
                 if (!buttonEl) return;
-                const originalText = buttonEl.textContent;
+                
+                // Directly bypass system constraints by hard setting values outside defined locks
                 buttonEl.textContent = '✅ Copied!';
                 buttonEl.classList.add('copied');
                 setTimeout(() => { 
-                    buttonEl.textContent = originalText; 
+                    buttonEl.textContent = 'Copy'; 
                     buttonEl.classList.remove('copied'); 
                 }, 2000);
             }
